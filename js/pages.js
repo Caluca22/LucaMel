@@ -3031,6 +3031,11 @@ const PAGES = [
   },
 
   {
+    date: "2026-12-29",
+    content: wavelength(8, "farfalle.jpg", "Deze pasta", "funkyKong.webp", "Dit Mario-kart personage", "hand.jpg", "Dit lichaamsdeel", "piano.jpg", "Dit muziekinstrument")
+  },
+
+  {
     date: "2026-12-30",
     content: plantVanDeDag("Witte Moerbei", "Morus alba", `Een boom met kleine bloemetjes die zijn stuifmeel verspreidt met een katapult-achtig iets! De meeldraden zitten tijdens de groei gebogen in de bloem. Als de bloem rijp is slaan ze open en schiet de meeldraad recht. Hierdoor wordt het stuifmeel met een snelheid tot 180m/s verspreid! Daarom staat het bekend als 'het snelste levende ding' op aarde.<br><a href="https://www.youtube.com/watch?v=A0gmPf-hs1I">Hier</a> kan je het (een beetje) zien.`, "witteMoerbei.jpg")
   },
@@ -3098,6 +3103,11 @@ const PAGES = [
   },
 
   {
+    date: "2027-01-11",
+    content: puzzelVanDeDag("Kaz, Inej, Jesper en Wylan zijn op de vlucht van de handlangers van Van Eck! Het is nacht en ze hebben een fakkel nodig om te zien waar ze lopen. Ze komen bij een gammele brug, de laatste hindernis voor ze veilig zijn. Volgens het plan van Kaz hebben ze nog 17 minuten om de brug over te steken voor ze gevangen worden! Maar er is een probleem: De brug staat op instorten en kan maar 2 mensen tegelijk dragen. Bovendien zit hij vol gaten en hebben ze de ene fakkel nodig om over te steken.<br>Iedereen kijkt naar Kaz.<br>'Scheming face?'<br>'Definitely.'<br><br>Kaz denkt na:<ul><li>Inej heeft 1 minuut nodig om over te steken</li><li>Jesper 2 minuten</li><li>Wylan 5 minuten</li><li>Ik 10 minuten</li></ul>Als 2 mensen samen oversteken zal dit door de fakkel aan het tempo van de traagste zijn. Bovendien zal iemand de fakkel moeten terugbrengen voor de volgende kan oversteken...<br>Maar er is een manier!<br><br>Weet jij wat het plan van Kaz is?", "sixOfCrows.avif", "<ul><li>Inej en Jesper steken over, Inej keert terug met de fakkel. (2 min. + 1 min.)</li><li>Kaz en Wylan steken over, Jesper keert terug met de fakkel (10 min. + 2 min.)</li><li>Inej en Jesper steken over als laatste, net op tijd! (2 min.)</li></ul>")
+  },
+
+  {
     date: "2027-01-14",
     content: plaatsVanDeDag("El Ojo", "Argentinië", "Een cirkelvormig eiland dat langzaam ronddrijft in een even cirkelvormig meer. Het heeft een diameter van 120m en draait langzaam rondjes. Als het tegen de omgeving botst erodeert het stukjes van de rand waardoor het eiland en het meer bijna perfecte cirkels worden.", "elOjo2.jpg", "elOjo.jpg", "elOjo3.jpg")
   },
@@ -3105,6 +3115,11 @@ const PAGES = [
   {
     date: "2027-01-18",
     content: weetjeVanDeDag("Een luiaard kan zijn adem tot 40 minuten inhouden, dat is langer dan een dolfijn!")
+  },
+
+  {
+    date: "2027-01-19",
+    content: `<video src="images/icecream.mp4" controls style="width: 40%; display: block; margin: 20px auto 0;"></video>`
   },
 
   {
