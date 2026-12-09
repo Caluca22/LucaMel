@@ -2907,7 +2907,7 @@ const PAGES = [
 
   {
     date: "2026-12-10",
-    content: liedjeVanDeDag("https://open.spotify.com/embed/track/2GoFdlHGCNo4LjTRPxitpw?utm_source=generator&si=4ab1b1d3dbd24eeb", "GELUKKIGE JAMESDAG ❤️", "JamesNewtonHoward.jpeg")
+    content: liedjeVanDeDag("https://open.spotify.com/embed/track/2GoFdlHGCNo4LjTRPxitpw?utm_source=generator&si=4ab1b1d3dbd24eeb", "GELUKKIGE JAMESDAG ❤️", "JamesNewtonHoward.jpg")
   },
 
   {
@@ -2916,7 +2916,7 @@ const PAGES = [
   },
 
   {
-    date: "2026-12-12",
+    date: "2026-12-16",
     content: woordVanDeDag("Aptoniem", `Een aptoniem is een eigenaam die opvallend goed bij de drager van de naam past. Zoals Nina Sterckx, de Belgische gewichthefster of <a href="https://www.youtube.com/shorts/JExULKGgLao">deze mevrouw</a>`)
   },
 
@@ -2936,11 +2936,13 @@ const PAGES = [
   },
 
   {
-    date: "2026-12-16",
+    date: "2026-12-12",
     content: `
       <h2>Time-waster van de dag:</h2>
-      <p><a href="https://www.weatherdarts.com/">Weather Darts</a></p>
-      <p>Krijg de temperatuur op 0 door steden te raden. Bij elke stad die je raadt gaat de huidige temperatuur op die plaats van de score af!</p>
+      <p><a href="https://www.cutle.org/">Weather Darts</a></p>
+      <p>LIEF WE ZITTEN AAN DE HELFT<br>Je bent officieel een half jaar bezig met random pagina's te bekijken van je lief en lief te reageren en lief te zijn en leve jij!<br>En ja we zijn commited, we doen er nog een half jaar bij xx</p>
+      <p>Om dat te vieren spelen we een spelletje waar je alles in 2 moet snijden WOOOOOOH 🥳</p>
+
     `
   },
 
@@ -3125,6 +3127,15 @@ const PAGES = [
   {
     date: "2027-01-20",
     content: mopVanDeDag("", "Ik zei tegen de dokter dat ik mijn arm op 2 plaatsen gebroken heb.<br>Hij heeft gevraagd om te stoppen met naar die plaatsen te gaan.")
+  },
+
+  {
+    date: "2026-01-24",
+    content: `
+      <h2>Time-waster van de dag:</h2>
+      <p><a href="https://www.weatherdarts.com/">Weather Darts</a></p>
+      <p>Krijg de temperatuur op 0 door steden te raden. Bij elke stad die je raadt gaat de huidige temperatuur op die plaats van de score af!</p>
+    `
   },
 
   {
