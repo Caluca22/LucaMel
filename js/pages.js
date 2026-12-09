@@ -2907,7 +2907,7 @@ const PAGES = [
 
   {
     date: "2026-12-10",
-    content: mopVanDeDag(file= "", "Ik heb het hart van een leeuw en mag niet meer binnen in de zoo van Planckendael.")
+    content: liedjeVanDeDag("https://open.spotify.com/embed/track/2GoFdlHGCNo4LjTRPxitpw?utm_source=generator&si=4ab1b1d3dbd24eeb", "GELUKKIGE JAMESDAG ❤️", "JamesNewtonHoward.jpeg")
   },
 
   {
@@ -3130,6 +3130,11 @@ const PAGES = [
   {
     date: "2027-01-28",
     content: weetjeVanDeDag("De straat 'Klein Turkije' aan de Korenmarkt is zo genoemd omdat vroeger de Korenmarkt het plein was van de openbare verkoop. Als een bedrijf failliet was, werd haar hele inboedel verkocht op de Korenmarkt. In afwachting daarvan werd al het meubilair op de keien van de straat gezet of 'ter keien'. De naam is dan verbasterd naar 'Turkije'")
+  },
+
+  {
+    date: "2027-02-01",
+    content: mopVanDeDag(file= "", "Ik heb de benen van een cheetah, het hart van een leeuw... en een levenslang verbod voor de zoo van Planckendael.")
   }
 ];
 
