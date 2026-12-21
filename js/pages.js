@@ -501,6 +501,188 @@ function puzzelVanDeDag(uitleg, foto="", antwoord="", antwoordfoto="") {
     `
 }
 
+function aftelklok(doel, titel="Aftellen tot...", eindtekst="Gelukkig Nieuwjaar! 🎆", extraText="") {
+  return `
+    <h2>${titel}</h2>
+    <p>${extraText}</p>
+
+    <div id="aftel-box" class="aftel-box">
+      <div id="aftel-grid" class="aftel-grid">
+        <div class="aftel-unit"><span class="aftel-nummer" id="aftel-s">--</span><span class="aftel-label">seconden</span></div>
+      </div>
+
+      <div id="aftel-eind" class="aftel-eind" style="display:none;">
+        <p class="aftel-eind-tekst">${eindtekst}</p>
+        <button class="aftel-btn" id="aftel-nogeens">confetti!</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var target = new Date("${doel}").getTime();
+        var grid   = document.getElementById('aftel-grid');
+        var eind   = document.getElementById('aftel-eind');
+        var done   = false;
+        var timer;
+
+        function pad(n) { return String(n).padStart(2, '0'); }
+
+        function confetti(duration) {
+          var old = document.getElementById('confetti-canvas');
+          if (old) old.remove();
+
+          var c = document.createElement('canvas');
+          c.id = 'confetti-canvas';
+          c.width = window.innerWidth;
+          c.height = window.innerHeight;
+          document.body.appendChild(c);
+
+          var ctx = c.getContext('2d');
+          var colors = ['#e8c15a', '#c1272d', '#4fb06c', '#4a96c8', '#d4566a', '#ffffff', '#9b6fd4'];
+          var parts = [];
+          var end = Date.now() + duration;
+
+          function add(n, spread) {
+            for (var i = 0; i < n; i++) {
+              parts.push({
+                x: Math.random() * c.width,
+                y: -20 - Math.random() * spread,
+                w: 6 + Math.random() * 6,
+                h: 8 + Math.random() * 8,
+                vx: -2 + Math.random() * 4,
+                vy: 2 + Math.random() * 4,
+                rot: Math.random() * 6.28,
+                vr: -0.2 + Math.random() * 0.4,
+                color: colors[Math.floor(Math.random() * colors.length)]
+              });
+            }
+          }
+
+          add(150, 400);
+
+          function frame() {
+            // stop als je naar een andere pagina navigeert
+            if (!document.getElementById('aftel-box')) { c.remove(); return; }
+
+            ctx.clearRect(0, 0, c.width, c.height);
+            if (Date.now() < end) add(4, 0);
+
+            parts = parts.filter(function (p) { return p.y < c.height + 30; });
+            parts.forEach(function (p) {
+              p.x += p.vx + Math.sin(p.y / 30);
+              p.y += p.vy;
+              p.rot += p.vr;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              ctx.restore();
+            });
+
+            if (parts.length || Date.now() < end) requestAnimationFrame(frame);
+            else c.remove();
+          }
+          frame();
+        }
+
+        function finish() {
+          if (done) return;
+          done = true;
+          clearInterval(timer);
+          grid.style.display = 'none';
+          eind.style.display = 'block';
+          confetti(8000);
+        }
+
+        function tick() {
+          // stop de timer als je naar een andere pagina navigeert
+          if (!document.getElementById('aftel-box')) { clearInterval(timer); return; }
+
+          var diff = target - Date.now();
+          if (diff <= 0) { finish(); return; }
+
+          var s = Math.ceil(diff / 1000);
+          document.getElementById('aftel-s').textContent = s.toLocaleString('nl-BE');
+        }
+
+        document.getElementById('aftel-nogeens').addEventListener('click', function () {
+          confetti(5000);
+        });
+
+        tick();
+        timer = setInterval(tick, 1000);
+      })();
+    </script>
+  `;
+}
+
+function slideshow(titel, slides, id="ss") {
+  const slideHtml = slides
+    .map((tekst, i) => `<div class="ss-slide${i === 0 ? ' ss-active' : ''}">${tekst}</div>`)
+    .join("");
+
+  const dots = slides
+    .map((_, i) => `<button class="ss-dot${i === 0 ? ' ss-dot-active' : ''}" data-i="${i}" aria-label="Slide ${i + 1}"></button>`)
+    .join("");
+
+  return `
+    <h2>${titel}</h2>
+
+    <div class="ss-box" id="${id}-box">
+      <div class="ss-stage">${slideHtml}</div>
+
+      <div class="ss-controls">
+        <button class="ss-arrow" id="${id}-prev" aria-label="Vorige slide">&#8592;</button>
+        <span class="ss-counter" id="${id}-counter">1 / ${slides.length}</span>
+        <button class="ss-arrow" id="${id}-next" aria-label="Volgende slide">&#8594;</button>
+      </div>
+
+      <div class="ss-dots" id="${id}-dots">${dots}</div>
+    </div>
+
+    <script>
+      (function () {
+        var box     = document.getElementById('${id}-box');
+        var slides  = box.querySelectorAll('.ss-slide');
+        var dots    = box.querySelectorAll('.ss-dot');
+        var counter = document.getElementById('${id}-counter');
+        var prev    = document.getElementById('${id}-prev');
+        var next    = document.getElementById('${id}-next');
+        var current = 0;
+
+        function show(i) {
+          current = i;
+          slides.forEach(function (s, n) { s.classList.toggle('ss-active', n === i); });
+          dots.forEach(function (d, n) { d.classList.toggle('ss-dot-active', n === i); });
+          counter.textContent = (i + 1) + ' / ' + slides.length;
+          prev.disabled = i === 0;
+          next.disabled = i === slides.length - 1;
+        }
+
+        prev.addEventListener('click', function () { if (current > 0) show(current - 1); });
+        next.addEventListener('click', function () { if (current < slides.length - 1) show(current + 1); });
+        dots.forEach(function (d) {
+          d.addEventListener('click', function () { show(Number(d.getAttribute('data-i'))); });
+        });
+
+        // Pijltjestoetsen: eerst naar de slides, de dagnavigatie krijgt ze niet
+        function onKey(e) {
+          if (!document.getElementById('${id}-box')) {
+            document.removeEventListener('keydown', onKey, true);
+            return;
+          }
+          if (e.key === 'ArrowLeft')  { e.stopImmediatePropagation(); prev.click(); }
+          if (e.key === 'ArrowRight') { e.stopImmediatePropagation(); next.click(); }
+        }
+        document.addEventListener('keydown', onKey, true);
+
+        show(0);
+      })();
+    </script>
+  `;
+}
+
 // ─── PAGINA'S ─────────────────────────────────────────────────
 // Voeg hier je pagina's toe. Ze hoeven niet in volgorde te staan.
 // Toekomstige datums zijn alvast toegestaan.
@@ -2939,7 +3121,7 @@ const PAGES = [
     date: "2026-12-12",
     content: `
       <h2>Time-waster van de dag:</h2>
-      <p><a href="https://www.cutle.org/">Weather Darts</a></p>
+      <p><a href="https://www.cutle.org/">Cutle</a></p>
       <p>LIEF WE ZITTEN AAN DE HELFT<br>Je bent officieel een half jaar bezig met random pagina's te bekijken van je lief en lief te reageren en lief te zijn en leve jij!<br>En ja we zijn commited, we doen er nog een half jaar bij xx</p>
       <p>Om dat te vieren spelen we een spelletje waar je alles in 2 moet snijden WOOOOOOH 🥳</p>
 
@@ -3017,6 +3199,108 @@ const PAGES = [
     content: plaatsVanDeDag("Rovaniemi", "Finland", "De 'officiële' thuisbasis van de Kerstman. Een stadje in Finland waar het altijd Kerst is!", "Rovaniemi.jpg", "Rovaniemi2.jpg", "Rovaniemi3.jpg")
   },
 
+    {
+    date: "2026-12-25",
+    content: `
+      <h2>Vrolijk Kerstfeest! 🎄</h2>
+      <p>WOOH KERSTKLEURTJES VOOR KERST!<br>Je kan altijd terug veranderen op de pagina's van 17 juli, 16 augustus en 20 oktober.</p>
+
+      <div class="theme-grid">
+
+        <button class="theme-btn theme-btn--kerstboom" onclick="setTheme('kerstboom', this)">
+          <span class="theme-swatch" style="background: radial-gradient(circle at 35% 35%, #4fb06c, #2f8a4e, #0f1f16);"></span>
+          Sparreboom
+        </button>
+
+        <button class="theme-btn theme-btn--kerstman" onclick="setTheme('kerstman', this)">
+          <span class="theme-swatch" style="background: radial-gradient(circle at 35% 35%, #ff7a7a, #c1272d, #5e0d12);"></span>
+          Kerstman
+        </button>
+
+        <button class="theme-btn theme-btn--sneeuwvlok" onclick="setTheme('sneeuwvlok', this)">
+          <span class="theme-swatch" style="background: radial-gradient(circle at 35% 35%, #ffffff, #8cc4e8, #25689a);"></span>
+          Sneeuwman
+        </button>
+
+        <button class="theme-btn theme-btn--gluhwein" onclick="setTheme('gluhwein', this)">
+          <span class="theme-swatch" style="background: radial-gradient(circle at 35% 35%, #e0a458, #d4566a, #2d141b);"></span>
+          Glühwein
+        </button>
+
+        <button class="theme-btn theme-btn--kerstster" onclick="setTheme('kerstster', this)">
+          <span class="theme-swatch" style="background: radial-gradient(circle at 35% 35%, #ffe28a, #d9ab3c, #0a1224);"></span>
+          Ster
+        </button>
+
+      </div>
+
+      <p id="theme-confirm" class="theme-confirm"></p>
+
+      <button class="snow-btn" id="snow-btn">Let it snow!</button>
+
+      <script>
+        (function () {
+          const confirmEl = document.getElementById('theme-confirm');
+
+          const labels = {
+            amber:      'Origineel',
+            kerstboom:  'Sparreboom',
+            kerstman:   'Kerstman',
+            sneeuwvlok: 'Sneeuwman',
+            gluhwein:   'Glühwein',
+            kerstster:  'Ster',
+          };
+
+          function markActive(theme) {
+            document.querySelectorAll('.theme-btn').forEach(function (btn) {
+              btn.classList.toggle('active', btn.classList.contains('theme-btn--' + theme));
+            });
+          }
+
+          window.setTheme = function (theme, btn) {
+            if (theme === 'amber') {
+              document.documentElement.removeAttribute('data-theme');
+            } else {
+              document.documentElement.setAttribute('data-theme', theme);
+            }
+            localStorage.setItem('onzedagen-theme', theme);
+            markActive(theme);
+            confirmEl.textContent = (labels[theme] || 'Thema') + ' opgeslagen!';
+            setTimeout(function () { confirmEl.textContent = ''; }, 2500);
+          };
+
+          const current = localStorage.getItem('onzedagen-theme') || 'amber';
+          markActive(current);
+
+          // ── Sneeuw aan/uit ──
+          const snowBtn = document.getElementById('snow-btn');
+          snowBtn.addEventListener('click', function () {
+            const existing = document.getElementById('snow-container');
+            if (existing) {
+              existing.remove();
+              snowBtn.textContent = '❄️ Laat het sneeuwen';
+              return;
+            }
+            const box = document.createElement('div');
+            box.id = 'snow-container';
+            for (let i = 0; i < 45; i++) {
+              const flake = document.createElement('span');
+              flake.className = 'snowflake';
+              flake.textContent = Math.random() > 0.5 ? '❄' : '•';
+              flake.style.left = Math.random() * 100 + '%';
+              flake.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+              flake.style.animationDuration = (6 + Math.random() * 8) + 's';
+              flake.style.animationDelay = (-Math.random() * 12) + 's';
+              box.appendChild(flake);
+            }
+            document.body.appendChild(box);
+            snowBtn.textContent = '☀️ Stop de sneeuw';
+          });
+        })();
+      </script>
+    `
+  },
+
   {
     date: "2026-12-26",
     content: weetjeVanDeDag("De Vikings hadden een bijeenkomst waar belangrijke besluiten werden gemaakt genaamd een <b>thing</b>. Hier komt ook het Engelse woord vandaan. De parlementen van IJsland, Denemarken en Noorwegen heten nog steeds <b>Althing</b> (general thing), <b>Folketing</b> (people's thing) en <b>Storting</b> (great thing).")
@@ -3040,6 +3324,25 @@ const PAGES = [
   {
     date: "2026-12-30",
     content: plantVanDeDag("Witte Moerbei", "Morus alba", `Een boom met kleine bloemetjes die zijn stuifmeel verspreidt met een katapult-achtig iets! De meeldraden zitten tijdens de groei gebogen in de bloem. Als de bloem rijp is slaan ze open en schiet de meeldraad recht. Hierdoor wordt het stuifmeel met een snelheid tot 180m/s verspreid! Daarom staat het bekend als 'het snelste levende ding' op aarde.<br><a href="https://www.youtube.com/watch?v=A0gmPf-hs1I">Hier</a> kan je het (een beetje) zien.`, "witteMoerbei.jpg")
+  },
+
+  {
+    date: "2026-12-31",
+    content: aftelklok("2027-01-01T00:00:00", "Spannend...", "Gelukkig Nieuwjaar!", "")
+  },
+
+  {
+    date: "2027-01-01",
+    content: slideshow("Jouw website-wrapped van 2026!", [
+      "<h3>Hoe zag jouw website eruit in 2026?</h3>",
+      "<h3>We zijn er bijna...</h3><p>Je zit al aan 55,34% van de website!</p>",
+      "<h3>...Maar nog niet helemaal</h3><p>Maar je hebt dus nog 163 pagina's tegoed!</p>",
+      "<h3>Big Bucks</h3><p>Er waren al 35 hartjes en een respectpunt te verdienen!</p><p>Jij verdiende ze allemaal!<br>Hiervan gaf je er al 16 uit, wauw<br>...<br>Volgens mij heeft iemand zich misteld...</p>",
+      "<h3>Typ typ typ</h3><p>Tot nu toe bestaat de website uit:</p><ul><li>Meer dan 6000 lijnen code</li><li>240+ afbeeldingen</li><li>92 commits op Github</li></ul><p>Leve Ctrl + C en Ctrl + V</p>",
+      "<h3>Een beetje vanalles</h3><p>Er waren onder andere:</p><ul><li>15 liedjes</li><li>11 woorden</li><li>20 foto's</li><li>24 weetjes</li></ul>",
+      "En nog veel meer op komst x",
+      "En ik doe het nog even graag en zie jou alleen maar liever 😘"
+    ])
   },
 
   {

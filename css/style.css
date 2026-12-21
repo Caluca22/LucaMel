@@ -1606,3 +1606,308 @@ img {
   display: block;
   margin: 16px auto 0;
 }
+
+/* ================================================================
+   KERSTTHEMA'S
+   ================================================================ */
+
+/* ── Kerstboom — dennengroen (donker) ── */
+[data-theme="kerstboom"] {
+  --cream:       #0f1f16;
+  --parchment:   #19301f;
+  --gold:        #e8c15a;
+  --amber:       #4fb06c;
+  --deep-amber:  #2f8a4e;
+  --sienna:      #bfeccb;
+  --text-dark:   #eaf6ee;
+  --text-mid:    #a9cdb4;
+  --text-light:  #6f9a7e;
+  --shadow:      rgba(79, 176, 108, 0.25);
+  --shadow-deep: rgba(0, 0, 0, 0.60);
+}
+
+/* ── Kerstman — rood & wit ── */
+[data-theme="kerstman"] {
+  --cream:       #fff7f5;
+  --parchment:   #fbdcd8;
+  --gold:        #d94a4a;
+  --amber:       #c1272d;
+  --deep-amber:  #8f1a1f;
+  --sienna:      #5e0d12;
+  --text-dark:   #2e0a0c;
+  --text-mid:    #7a2a30;
+  --text-light:  #b06a6e;
+  --shadow:      rgba(193, 39, 45, 0.18);
+  --shadow-deep: rgba(94, 13, 18, 0.30);
+}
+
+/* ── Sneeuwvlok — ijsblauw & wit ── */
+[data-theme="sneeuwvlok"] {
+  --cream:       #f4f9fd;
+  --parchment:   #deecf7;
+  --gold:        #8cc4e8;
+  --amber:       #4a96c8;
+  --deep-amber:  #25689a;
+  --sienna:      #123e66;
+  --text-dark:   #0c2236;
+  --text-mid:    #35597a;
+  --text-light:  #6f93b0;
+  --shadow:      rgba(37, 104, 154, 0.18);
+  --shadow-deep: rgba(12, 34, 54, 0.28);
+}
+
+/* ── Glühwein — wijnrood & kaneel (donker) ── */
+[data-theme="gluhwein"] {
+  --cream:       #1c0b10;
+  --parchment:   #2d141b;
+  --gold:        #e0a458;
+  --amber:       #d4566a;
+  --deep-amber:  #a63348;
+  --sienna:      #ffc9a8;
+  --text-dark:   #f8e6e0;
+  --text-mid:    #d6a9a6;
+  --text-light:  #9c6f70;
+  --shadow:      rgba(212, 86, 106, 0.25);
+  --shadow-deep: rgba(0, 0, 0, 0.60);
+}
+
+/* ── Kerstster — middernachtblauw & goud (donker) ── */
+[data-theme="kerstster"] {
+  --cream:       #0a1224;
+  --parchment:   #131f3a;
+  --gold:        #f2cf66;
+  --amber:       #d9ab3c;
+  --deep-amber:  #a67c1e;
+  --sienna:      #ffe28a;
+  --text-dark:   #f3f0e4;
+  --text-mid:    #c3bea6;
+  --text-light:  #8b8872;
+  --shadow:      rgba(242, 207, 102, 0.20);
+  --shadow-deep: rgba(0, 0, 0, 0.65);
+}
+
+/* ── Knoppen in de themakiezer ── */
+.theme-btn--kerstboom  { background: #19301f; color: #bfeccb; }
+.theme-btn--kerstman   { background: #fbdcd8; color: #5e0d12; }
+.theme-btn--sneeuwvlok { background: #deecf7; color: #123e66; }
+.theme-btn--gluhwein   { background: #2d141b; color: #ffc9a8; }
+.theme-btn--kerstster  { background: #131f3a; color: #ffe28a; }
+
+/* ── Sneeuwknop & sneeuwvlokken ── */
+.snow-btn {
+  display: block;
+  margin: 1.25rem auto 0;
+  background: var(--amber);
+  color: var(--cream);
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.4rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.snow-btn:hover { background: var(--sienna); }
+
+#snow-container {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10%;
+  color: #fff;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.35);
+  animation: snowfall linear infinite;
+  user-select: none;
+}
+
+@keyframes snowfall {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: 0.9; }
+  100% { transform: translateY(110vh) translateX(40px); opacity: 0.8; }
+}
+
+/* ---- AFTELKLOK ---- */
+.aftel-box {
+  max-width: 480px;
+  margin: 1.5rem auto 0;
+}
+
+.aftel-grid {
+  display: flex;
+  justify-content: center;
+}
+
+.aftel-unit {
+  background: var(--cream);
+  border: 1.5px solid color-mix(in srgb, var(--amber) 35%, transparent);
+  border-radius: 12px;
+  padding: 0.9rem 0.3rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2px 8px var(--shadow);
+  min-width: 60%;
+}
+
+.aftel-nummer {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--amber);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.aftel-label {
+  margin-top: 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.aftel-eind {
+  text-align: center;
+  padding: 1rem 0;
+  animation: aftelpop 0.6s ease;
+}
+
+.aftel-eind-tekst {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--sienna);
+  line-height: 1.3;
+  margin-bottom: 1.2rem;
+}
+
+.aftel-btn {
+  background: var(--amber);
+  color: var(--cream);
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.4rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.aftel-btn:hover { background: var(--sienna); }
+
+@keyframes aftelpop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  60%  { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .aftel-nummer { font-size: 2.4rem; }
+  .aftel-eind-tekst { font-size: 1.6rem; }
+}
+
+/* ---- SLIDESHOW ---- */
+.ss-box {
+  max-width: 520px;
+  margin: 1.5rem auto 0;
+}
+
+.ss-stage {
+  background: var(--cream);
+  border: 1.5px solid color-mix(in srgb, var(--amber) 35%, transparent);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px var(--shadow);
+  padding: 1.5rem 1.6rem;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ss-slide {
+  display: none;
+  width: 100%;
+}
+
+.ss-slide.ss-active {
+  display: block;
+  animation: ssfade 0.35s ease;
+}
+
+.ss-slide p:last-child { margin-bottom: 0; }
+
+@keyframes ssfade {
+  from { opacity: 0; transform: translateX(14px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.ss-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.ss-arrow {
+  background: var(--parchment);
+  border: 1.5px solid var(--amber);
+  border-radius: 10px;
+  color: var(--amber);
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.45rem 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.ss-arrow:hover:not(:disabled) {
+  background: var(--amber);
+  color: var(--cream);
+}
+.ss-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.ss-counter {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-light);
+}
+
+.ss-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.ss-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--amber);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.ss-dot:hover { transform: scale(1.3); }
+.ss-dot.ss-dot-active { background: var(--amber); }
