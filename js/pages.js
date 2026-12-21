@@ -3351,6 +3351,11 @@ const PAGES = [
   },
 
   {
+    date: "2027-01-03",
+    content: fotoVanDeDag("ik.gif", "Weeeeh", "Jeej ik ben jarig wooh 🥳")
+  },
+
+  {
     date: "2027-01-04",
     content: `
     <h2>Meme van de dag</h2>
@@ -3390,6 +3395,11 @@ const PAGES = [
         </div>
       </div>
     `
+  },
+
+  {
+    date: "2027-01-07",
+    content: artiestVanDeDag("Jakub Różalski", "Een Poolse kunstenaar die een klassieke stijl mixt met sci-fi en fantasy.", "Jakub1.jpg", "Jakub2.jpg", "Jakub3.jpg")
   },
 
   {
